@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Swaminarayan Creative Space</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&family=Fraunces:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sage:    #7aaa8a;
+      --sage-lt: #eef5f0;
+      --peach:   #f5a97f;
+      --peach-lt:#fef3ec;
+      --sky:     #8ec8e8;
+      --sky-lt:  #edf6fc;
+      --gold:    #e8c45a;
+      --gold-lt: #fdf8e6;
+      --ink:     #2d2d2a;
+      --muted:   #7a7a72;
+      --cream:   #fffdf8;
+      --white:   #ffffff;
+      --border:  #ece8df;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* ── FLOATING DOODLES (background) ── */
+    .doodle-bg {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .doodle-bg span {
+      position: absolute;
+      font-size: 1.8rem;
+      opacity: 0.07;
+      animation: floatDoodle linear infinite;
+    }
+    @keyframes floatDoodle {
+      0%   { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-110vh) rotate(360deg); }
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,253,248,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      animation: slideDown 0.5s ease both;
+    }
+    @keyframes slideDown { from { transform: translateY(-100%); opacity:0; } to { transform:none; opacity:1; } }
+
+    .header-inner {
+      max-width: 1080px; margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--sage) 0%, var(--peach) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-text strong {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem; color: var(--ink);
+    }
+    .logo-text span { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.05em; }
+
+    nav { display: flex; gap: 0.4rem; align-items: center; }
+    nav a {
+      padding: 0.45rem 1rem;
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--muted);
+      text-decoration: none; border-radius: 100px;
+      transition: background 0.2s, color 0.2s;
+    }
+    nav a:hover { background: var(--sage-lt); color: var(--sage); }
+    .nav-cta {
+      background: var(--sage) !important;
+      color: #fff !important;
+      padding: 0.45rem 1.2rem !important;
+    }
+    .nav-cta:hover { background: #5f9070 !important; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      max-width: 1080px; margin: 0 auto;
+      padding: 5rem 1.5rem 3rem;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--peach-lt); color: var(--peach);
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 0.35rem 0.9rem; border-radius: 100px;
+      margin-bottom: 1.2rem;
+      border: 1px solid #f5c4a4;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      line-height: 1.15; letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--sage);
+    }
+
+    .hero-sub {
+      font-size: 1rem; color: var(--muted); line-height: 1.75;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .hero-pills {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s 0.35s ease both;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 100px; padding: 0.4rem 1rem;
+      font-size: 0.82rem; font-weight: 600;
+    }
+
+    .hero-btns {
+      display: flex; gap: 0.8rem; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .btn-primary {
+      background: var(--sage); color: #fff;
+      padding: 0.8rem 1.8rem; border-radius: 100px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(122,170,138,0.35);
+    }
+    .btn-primary:hover { background: #5f9070; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(122,170,138,0.4); }
+    .btn-ghost {
+      background: transparent; color: var(--ink);
+      padding: 0.8rem 1.6rem; border-radius: 100px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem; font-weight: 700;
+      text-decoration: none; border: 2px solid var(--border); cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--sage); color: var(--sage); }
+
+    @keyframes fadeUp { from { transform: translateY(20px); opacity:0; } to { transform:none; opacity:1; } }
+
+    /* ── HERO ILLUSTRATION ── */
+    .hero-art {
+      position: relative; height: 380px;
+      animation: fadeUp 0.7s 0.25s ease both;
+    }
+    .art-card {
+      position: absolute;
+      background: var(--white);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 28px rgba(0,0,0,0.07);
+      padding: 1.4rem;
+      animation: gentleFloat ease-in-out infinite alternate;
+    }
+    @keyframes gentleFloat {
+      from { transform: translateY(0px); }
+      to   { transform: translateY(-8px); }
+    }
+    .ac1 { width: 58%; top: 0; right: 0; animation-duration: 4s; }
+    .ac2 { width: 52%; bottom: 20px; left: 0; animation-duration: 5s; animation-delay: -2s; }
+    .ac3 { width: 38%; top: 50%; right: -10px; transform: translateY(-50%); animation-duration: 3.5s; animation-delay: -1s; background: var(--gold-lt); border-color: #ebd87a; }
+
+    .art-emoji { font-size: 2.4rem; margin-bottom: 0.5rem; }
+    .art-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
+    .art-title { font-family: 'Fraunces', serif; font-size: 1rem; line-height: 1.3; color: var(--ink); }
+    .art-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+    .art-dots { display: flex; gap: 0.3rem; margin-top: 0.8rem; }
+    .art-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      position: relative; z-index: 1;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-inner {
+      max-width: 1080px; margin: 0 auto;
+      padding: 1.2rem 1.5rem;
+      display: flex; justify-content: center;
+      flex-wrap: wrap; gap: 2.5rem;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.85rem; font-weight: 600; color: var(--muted);
+    }
+    .trust-item span:first-child { font-size: 1.1rem; }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; }
+
+    .section-wrap { max-width: 1080px; margin: 0 auto; padding: 5rem 1.5rem; }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--sage);
+      margin-bottom: 0.8rem;
+    }
+    .section-tag::before { content: ''; display:block; width: 20px; height: 2px; background: var(--sage); }
+
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      letter-spacing: -0.02em; line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-sub { font-size: 1rem; color: var(--muted); max-width: 50ch; line-height: 1.75; }
+
+    /* ── OFFERINGS ── */
+    .offerings-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .offering-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+    .offering-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(0,0,0,0.08); }
+    .offering-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 1.2rem;
+    }
+    .oi-1 { background: var(--peach-lt); }
+    .oi-2 { background: var(--sky-lt); }
+    .oi-3 { background: var(--gold-lt); }
+    .offering-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem; margin-bottom: 0.5rem;
+    }
+    .offering-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+    .offering-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .o-tag {
+      background: var(--sage-lt); color: var(--sage);
+      font-size: 0.72rem; font-weight: 700;
+      padding: 0.25rem 0.7rem; border-radius: 100px;
+    }
+
+    /* ── WHY US ── */
+    .why-section { background: var(--sage-lt); }
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .why-list { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 2rem; }
+    .why-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .why-num {
+      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--sage); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.85rem;
+    }
+    .why-item h4 { font-weight: 700; margin-bottom: 0.2rem; font-size: 0.95rem; }
+    .why-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+    .why-visual {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+    }
+    .wv-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.5rem; }
+    .wv-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .wv-title { font-family: 'Fraunces', serif; font-size: 0.95rem; }
+    .wv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .wv-cell {
+      border-radius: 14px; padding: 1.2rem;
+      text-align: center;
+    }
+    .wv-cell .big { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700; }
+    .wv-cell .lbl { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; font-weight: 600; }
+    .wv-bar { margin-top: 1rem; background: var(--border); border-radius: 100px; height: 6px; overflow: hidden; }
+    .wv-fill { height: 100%; background: linear-gradient(90deg, var(--sage), var(--peach)); border-radius: 100px; width: 85%; }
+    .wv-bar-label { display: flex; justify-content: space-between; margin-top: 0.4rem; font-size: 0.72rem; color: var(--muted); }
+
+    /* ── GALLERY ── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1rem; margin-top: 3rem;
+    }
+    .g-cell {
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      min-height: 150px;
+    }
+    .g1 { background: var(--peach-lt); grid-row: span 2; min-height: 320px; font-size: 5rem; }
+    .g2 { background: var(--sky-lt); }
+    .g3 { background: var(--gold-lt); }
+    .g4 { background: var(--sage-lt); }
+    .g5 { background: #f5eef8; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section { background: var(--peach-lt); }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .t-card {
+      background: var(--white);
+      border-radius: 18px; padding: 1.8rem;
+      border: 1px solid #f0d8cc;
+      transition: transform 0.2s;
+    }
+    .t-card:hover { transform: translateY(-3px); }
+    .t-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.8rem; letter-spacing: 0.1em; }
+    .t-text { font-size: 0.9rem; line-height: 1.7; color: var(--ink); margin-bottom: 1.2rem; font-style: italic; }
+    .t-author { display: flex; align-items: center; gap: 0.7rem; }
+    .t-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .t-name { font-weight: 700; font-size: 0.85rem; }
+    .t-role { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── SCHEDULE TEASER ── */
+    .schedule-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem; margin-top: 3rem;
+    }
+    .sc-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .sc-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    .sc-day {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem;
+    }
+    .sc-emoji { font-size: 2rem; margin: 0.5rem 0; }
+    .sc-class { font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: 0.4rem; }
+    .sc-time { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .sc-badge {
+      display: inline-block;
+      margin-top: 0.8rem;
+      background: var(--sage-lt); color: var(--sage);
+      font-size: 0.7rem; font-weight: 700;
+      padding: 0.2rem 0.7rem; border-radius: 100px;
+    }
+    .sc-badge.full { background: #fdecea; color: #d44; }
+
+    /* ── ENROLL CTA ── */
+    .enroll-section {
+      background: linear-gradient(135deg, #2d4a38 0%, #1e3327 100%);
+      position: relative; overflow: hidden;
+    }
+    .enroll-section::before {
+      content: '🌿🎨✨🖌️🌸';
+      position: absolute; top: -10px; left: 0; right: 0;
+      font-size: 6rem; opacity: 0.06; letter-spacing: 2rem;
+      white-space: nowrap; overflow: hidden;
+    }
+    .enroll-inner {
+      max-width: 680px; margin: 0 auto;
+      padding: 5rem 1.5rem; text-align: center;
+      position: relative; z-index: 1;
+    }
+    .enroll-inner h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: #fff; margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .enroll-inner p { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.75; margin-bottom: 2.5rem; }
+    .enroll-form {
+      display: flex; gap: 0.6rem; max-width: 420px; margin: 0 auto 1.5rem;
+    }
+    .enroll-form input {
+      flex: 1;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px; padding: 0.8rem 1.2rem;
+      color: #fff; font-family: 'Nunito', sans-serif; font-size: 0.9rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .enroll-form input::placeholder { color: rgba(255,255,255,0.45); }
+    .enroll-form input:focus { border-color: var(--peach); }
+    .enroll-form button {
+      background: var(--peach); color: #fff;
+      border: none; border-radius: 100px;
+      padding: 0.8rem 1.5rem;
+      font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .enroll-form button:hover { background: #e08050; transform: scale(1.03); }
+    .enroll-note { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--white); border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-brand p { font-size: 0.85rem; color: var(--muted); margin-top: 0.8rem; line-height: 1.7; max-width: 30ch; }
+    .footer-social { display: flex; gap: 0.5rem; margin-top: 1.2rem; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--sage-lt); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .social-btn:hover { background: var(--sage); transform: translateY(-2px); }
+    .footer-col h4 { font-weight: 800; font-size: 0.85rem; margin-bottom: 1rem; }
+    .footer-col a {
+      display: block; font-size: 0.85rem; color: var(--muted);
+      text-decoration: none; margin-bottom: 0.5rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--sage); }
+    .footer-bottom {
+      max-width: 1080px; margin: 1.5rem auto 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; color: var(--muted); flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-bottom a { color: var(--muted); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--sage); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-art { height: 280px; }
+      .offerings-grid, .testimonials-grid, .schedule-cards { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .g1 { grid-column: span 2; grid-row: span 1; min-height: 200px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+      nav .nav-cta { display: none; }
+      .enroll-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND DOODLES -->
+  <div class="doodle-bg">
+    <span style="left:5%;  animation-duration:22s; animation-delay:0s;   font-size:2.5rem;">🎨</span>
+    <span style="left:15%; animation-duration:28s; animation-delay:-5s;  font-size:2rem;">✏️</span>
+    <span style="left:30%; animation-duration:18s; animation-delay:-10s; font-size:2.2rem;">🖌️</span>
+    <span style="left:50%; animation-duration:25s; animation-delay:-3s;  font-size:1.8rem;">🌿</span>
+    <span style="left:65%; animation-duration:20s; animation-delay:-8s;  font-size:2rem;">✨</span>
+    <span style="left:80%; animation-duration:30s; animation-delay:-15s; font-size:2.3rem;">🌸</span>
+    <span style="left:90%; animation-duration:22s; animation-delay:-2s;  font-size:1.9rem;">🎭</span>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="#">
+        <div class="logo-icon">🎨</div>
+        <div class="logo-text">
+          <strong>Swaminarayan</strong>
+          <span>Creative Space</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#offerings">Classes</a>
+        <a href="#why">About</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#enroll" class="nav-cta">Enroll Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="hero-badge">🌿 A calm creative space — 4+ welcome</div>
+      <h1>Where every idea becomes <em>art.</em></h1>
+      <p class="hero-sub">
+        A nurturing creative studio where curious minds discover the joy of art, craft, and handwriting — guided with love, patience, and personal attention.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">🎨 Art &amp; Craft</span>
+        <span class="pill">🖌️ Drawing &amp; Painting</span>
+        <span class="pill">✍️ Handwriting</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#enroll" class="btn-primary">Enroll Now</a>
+        <a href="#offerings" class="btn-ghost">See Classes</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="art-card ac1">
+        <div class="art-emoji">🎨</div>
+        <div class="art-label">This week's project</div>
+        <div class="art-title">Watercolour Sunset Landscapes</div>
+        <div class="art-sub">All levels · Beginner friendly</div>
+        <div class="art-dots">
+          <div class="art-dot" style="background:#f5a97f;"></div>
+          <div class="art-dot" style="background:#e8c45a;"></div>
+          <div class="art-dot" style="background:#7aaa8a;"></div>
+        </div>
+      </div>
+      <div class="art-card ac2">
+        <div class="art-emoji">✍️</div>
+        <div class="art-label">Skill builder</div>
+        <div class="art-title">Beautiful Handwriting in 8 weeks</div>
+        <div class="art-sub">Structured, fun &amp; effective</div>
+      </div>
+      <div class="art-card ac3">
+        <div style="font-size:1.5rem; text-align:center;">👧🏽👦🏻</div>
+        <div style="font-size:0.75rem; font-weight:700; text-align:center; margin-top:0.5rem; color:#b8860b;">Small batches<br/>max 8 per batch</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-inner">
+      <div class="trust-item"><span>🌸</span><span>4+ welcome · age is just a number</span></div>
+      <div class="trust-item"><span>🌿</span><span>Calm, stress-free environment</span></div>
+      <div class="trust-item"><span>✨</span><span>Small batches · max 8 per batch</span></div>
+      <div class="trust-item"><span>💛</span><span>Personal attention always</span></div>
+      <div class="trust-item"><span>📍</span><span>Conveniently located</span></div>
+    </div>
+  </div>
+
+  <!-- OFFERINGS -->
+  <section id="offerings">
+    <div class="section-wrap">
+      <div class="reveal">
+        <div class="section-tag">What we offer</div>
+        <h2 class="section-title">Classes designed for every creative soul</h2>
+        <p class="section-sub">Each class is thoughtfully crafted to nurture creativity, build confidence, and develop a skill they'll carry for life.</p>
+      </div>
+      <div class="offerings-grid reveal">
+        <div class="offering-card">
+          <div class="offering-icon oi-1">🎨</div>
+          <h3>Art &amp; Craft</h3>
+          <p>From paper mâché to collage, clay to fabric art — learners explore materials, textures, and ideas through hands-on projects each week.</p>
+          <div class="offering-tags">
+            <span class="o-tag">4+ welcome</span>
+            <span class="o-tag">All levels</span>
+            <span class="o-tag">Weekly projects</span>
+          </div>
+        </div>
+        <div class="offering-card">
+          <div class="offering-icon oi-2">🖌️</div>
+          <h3>Drawing &amp; Painting</h3>
+          <p>Pencil sketching, watercolours, acrylic and more. Learners explore observational drawing, colour theory, and develop their own artistic style.</p>
+          <div class="offering-tags">
+            <span class="o-tag">4+ welcome</span>
+            <span class="o-tag">Beginner–Advanced</span>
+            <span class="o-tag">Portfolio building</span>
+          </div>
+        </div>
+        <div class="offering-card">
+          <div class="offering-icon oi-3">✍️</div>
+          <h3>Handwriting Improvement</h3>
+          <p>A structured 8-week programme that transforms messy handwriting into neat, confident lettering — through mindful practice and fun exercises.</p>
+          <div class="offering-tags">
+            <span class="o-tag">4+ welcome</span>
+            <span class="o-tag">8-week course</span>
+            <span class="o-tag">Visible results</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why" class="why-section">
+    <div class="section-wrap">
+      <div class="why-grid">
+        <div class="reveal">
+          <div class="section-tag">Why choose us</div>
+          <h2 class="section-title">A space where everyone truly flourishes</h2>
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-num">1</div>
+              <div>
+                <h4>Small batches, big impact</h4>
+                <p>With a maximum of 8 per batch, every learner gets the time, guidance, and encouragement they deserve.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">2</div>
+              <div>
+                <h4>Calm, unhurried atmosphere</h4>
+                <p>No pressure. No competition. Just a peaceful, joyful space where creativity blossoms at each person's own pace.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">3</div>
+              <div>
+                <h4>Personal attention always</h4>
+                <p>We know each person's strengths and areas to grow. Our teaching adapts to each learner — not the other way around.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">4</div>
+              <div>
+                <h4>Meaningful skill-building</h4>
+                <p>Beyond fun projects, everyone builds real skills — focus, fine motor development, creative confidence, and self-expression.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="why-visual reveal">
+          <div class="wv-header">
+            <div class="wv-dot" style="background:var(--peach);"></div>
+            <div class="wv-dot" style="background:var(--gold);"></div>
+            <div class="wv-dot" style="background:var(--sage);"></div>
+            <div class="wv-title" style="margin-left:0.3rem;">Our creative community</div>
+          </div>
+          <div class="wv-grid">
+            <div class="wv-cell" style="background:var(--peach-lt);">
+              <div class="big">8</div>
+              <div class="lbl">Max per batch</div>
+            </div>
+            <div class="wv-cell" style="background:var(--sky-lt);">
+              <div class="big">4+</div>
+              <div class="lbl">All are welcome</div>
+            </div>
+            <div class="wv-cell" style="background:var(--gold-lt);">
+              <div class="big">3+</div>
+              <div class="lbl">Classes weekly</div>
+            </div>
+            <div class="wv-cell" style="background:var(--sage-lt);">
+              <div class="big">💛</div>
+              <div class="lbl">Happy families</div>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem;">
+            <div style="font-size:0.75rem; font-weight:700; color:var(--muted); margin-bottom:0.5rem;">Everyone improving every week</div>
+            <div class="wv-bar"><div class="wv-fill"></div></div>
+            <div class="wv-bar-label"><span>Progress</span><span>85%</span></div>
+          </div>
+          <div style="margin-top:1rem; background:var(--sage-lt); border-radius:12px; padding:1rem; font-size:0.82rem; color:#3d6b4f; font-style:italic; line-height:1.6;">
+            "My daughter looks forward to every class. Her confidence has grown so much!" 🌸
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section>
+    <div class="section-wrap">
+      <div class="reveal">
+        <div class="section-tag">Creative gallery</div>
+        <h2 class="section-title">A peek into our colourful world</h2>
+        <p class="section-sub">Every class is a new adventure. Here's a glimpse of what our creators make.</p>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="g-cell g1">🖼️</div>
+        <div class="g-cell g2">🌺</div>
+        <div class="g-cell g3">🦋</div>
+        <div class="g-cell g4">🐠</div>
+        <div class="g-cell g5">🌈</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="section-wrap">
+      <div class="reveal">
+        <div class="section-tag">Parent voices</div>
+        <h2 class="section-title">What families say about us</h2>
+      </div>
+      <div class="testimonials-grid reveal">
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"The calm environment here is unlike any other class. My son actually looks forward to going — and his drawings have improved so much in just 2 months!"</p>
+          <div class="t-author">
+            <div class="t-avatar" style="background:var(--peach-lt);">👩🏽</div>
+            <div>
+              <div class="t-name">Priya M.</div>
+              <div class="t-role">Parent of Aryan, age 7</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"My daughter's handwriting was a real concern. After the 8-week programme, her teachers at school also noticed the difference. Truly remarkable!"</p>
+          <div class="t-author">
+            <div class="t-avatar" style="background:var(--sky-lt);">👩🏻</div>
+            <div>
+              <div class="t-name">Rekha S.</div>
+              <div class="t-role">Parent of Diya, age 9</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"Small class sizes make all the difference. The instructor knows everyone by name and knows exactly how to encourage each of them. We love it here."</p>
+          <div class="t-author">
+            <div class="t-avatar" style="background:var(--gold-lt);">👨🏽</div>
+            <div>
+              <div class="t-name">Kiran P.</div>
+              <div class="t-role">Parent of twins, age 10</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule">
+    <div class="section-wrap">
+      <div class="reveal">
+        <div class="section-tag">Timetable</div>
+        <h2 class="section-title">Classes this week</h2>
+        <p class="section-sub">Flexible timings to fit your schedule. Contact us to find the right batch for you.</p>
+      </div>
+      <div class="schedule-cards reveal">
+        <div class="sc-card">
+          <div class="sc-day">Monday &amp; Wednesday</div>
+          <div class="sc-emoji">🎨</div>
+          <div class="sc-class">Art &amp; Craft</div>
+          <div class="sc-time">4:00 PM – 5:30 PM</div>
+          <div class="sc-badge">All welcome</div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-day">Tuesday &amp; Thursday</div>
+          <div class="sc-emoji">🖌️</div>
+          <div class="sc-class">Drawing &amp; Painting</div>
+          <div class="sc-time">4:30 PM – 6:00 PM</div>
+          <div class="sc-badge">All welcome</div>
+        </div>
+        <div class="sc-card">
+          <div class="sc-day">Saturday</div>
+          <div class="sc-emoji">✍️</div>
+          <div class="sc-class">Handwriting Programme</div>
+          <div class="sc-time">10:00 AM – 11:30 AM</div>
+          <div class="sc-badge full">Limited seats</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENROLL CTA -->
+  <section id="enroll" class="enroll-section">
+    <div class="enroll-inner reveal">
+      <h2>Give the gift of creativity 🎨</h2>
+      <p>Enrolments are now open for June batches. Small batches fill up fast — drop us your number and we'll be in touch!</p>
+      <div class="enroll-form">
+        <input type="tel" placeholder="Your phone number" id="phone-input"/>
+        <button onclick="handleEnroll()">Get in Touch</button>
+      </div>
+      <p class="enroll-note">Or WhatsApp us directly — we respond quickly 💬</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo" style="text-decoration:none;">
+          <div class="logo-icon">🎨</div>
+          <div class="logo-text">
+            <strong>Swaminarayan</strong>
+            <span>Creative Space</span>
+          </div>
+        </div>
+        <p>A calm creative space where curious minds discover the joy of art, craft, and handwriting — with personal attention and love.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#" title="Instagram">📷</a>
+          <a class="social-btn" href="#" title="WhatsApp">💬</a>
+          <a class="social-btn" href="#" title="Facebook">📘</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Classes</h4>
+        <a href="#">Art &amp; Craft</a>
+        <a href="#">Drawing &amp; Painting</a>
+        <a href="#">Handwriting Programme</a>
+        <a href="#">Holiday Workshops</a>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <a href="#">About Us</a>
+        <a href="#">Schedule</a>
+        <a href="#">Fees</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Swaminarayan Creative Space. Made with 💛</span>
+      <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => io.observe(r));
+
+    // Enroll button
+    function handleEnroll() {
+      const input = document.getElementById('phone-input');
+      if (input.value.trim().length >= 8) {
+        input.value = '';
+        input.placeholder = '✓ We\'ll call you soon!';
+        input.style.borderColor = 'var(--peach)';
+      } else {
+        input.style.borderColor = '#f55';
+        input.placeholder = 'Please enter your number';
+      }
+    }
+
+    // Topic pill active
+    document.querySelectorAll('.topic-pill').forEach(p =>
+      p.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelectorAll('.topic-pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+      })
+    );
+  </script>
+</body>
+</html>
